@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calamelo Confeitaria — Bolos e Doces Caseiros</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #FFFDF7;
+      --bg-card: #FFFFFF;
+      --yellow-soft: #F3D55B;
+      --yellow-rich: #E5B82A;
+      --caramel: #8C4A19;
+      --ink-brown: #4A2C16;
+      --muted-brown: #7B583E;
+      --turq: #4EA8A3;
+      --turq-dark: #337E7A;
+      --border: #EFE2B8;
+      --success: #1F7A4C;
+      --danger: #B42318;
+      --shadow: 0 10px 28px rgba(74, 44, 22, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg-cream);
+      color: var(--ink-brown);
+      line-height: 1.5;
+      padding-bottom: 96px;
+    }
+
+    .brand-script {
+      font-family: 'Pacifico', cursive;
+      font-weight: 400;
+    }
+
+    /* Header Cliente */
+    .topbar {
+      background: linear-gradient(135deg, var(--yellow-soft) 0%, #F9E694 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 20px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .topbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-circle {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: var(--yellow-soft);
+      border: 3px solid var(--ink-brown);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(74, 44, 22, 0.14);
+    }
+
+    .logo-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .logo-fallback {
+      text-align: center;
+      line-height: 1.05;
+      color: var(--ink-brown);
+      padding: 4px;
+    }
+
+    .logo-fallback .script-mini {
+      font-family: 'Pacifico', cursive;
+      font-size: 13px;
+      display: block;
+    }
+
+    .logo-fallback .sub-mini {
+      font-size: 7px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .brand-title {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--ink-brown);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #E8F8EE;
+      color: var(--success);
+      border: 1px solid #B7E4C7;
+    }
+
+    .badge-status.closed {
+      background: #FEF3F2;
+      color: var(--danger);
+      border-color: #FECDCA;
+    }
+
+    .brand-meta {
+      font-size: 0.9rem;
+      color: var(--ink-brown);
+      margin-top: 3px;
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--caramel);
+      color: #FFFDF7;
+    }
+
+    .btn-primary:hover {
+      background: #733B12;
+    }
+
+    .btn-turq {
+      background: var(--turq);
+      color: #FFFFFF;
+    }
+
+    .btn-turq:hover {
+      background: var(--turq-dark);
+    }
+
+    .btn-outline {
+      background: rgba(255, 253, 247, 0.85);
+      color: var(--ink-brown);
+      border: 1.5px solid var(--ink-brown);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #FFFFFF;
+    }
+
+    /* Busca e Categorias */
+    .controls-section {
+      padding: 18px 20px 8px;
+    }
+
+    .search-box {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-size: 0.96rem;
+      color: var(--ink-brown);
+      outline: none;
+      box-shadow: 0 4px 14px rgba(74, 44, 22, 0.04);
+    }
+
+    .search-box:focus {
+      border-color: var(--caramel);
+    }
+
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 14px 0 6px;
+      scrollbar-width: thin;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink-brown);
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .cat-pill.active {
+      background: var(--ink-brown);
+      color: var(--yellow-soft);
+      border-color: var(--ink-brown);
+    }
+
+    /* Termômetro de benefício e Caixa Personalizada */
+    .promo-banner {
+      margin: 12px 20px 0;
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #F7ECC8;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--turq) 0%, var(--yellow-rich) 100%);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    /* Grid de Produtos */
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin: 22px 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+      padding: 0 20px;
+    }
+
+    .product-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #F9EBB7;
+      display: block;
+    }
+
+    .product-body {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .product-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .product-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink-brown);
+    }
+
+    .product-price {
+      font-weight: 800;
+      color: var(--caramel);
+      white-space: nowrap;
+    }
+
+    .product-desc {
+      font-size: 0.88rem;
+      color: var(--muted-brown);
+      flex: 1;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFF4CC;
+      color: var(--ink-brown);
+    }
+
+    .tag.turq {
+      background: #E3F5F4;
+      color: var(--turq-dark);
+    }
+
+    .tag.paused {
+      background: #FEE4E2;
+      color: var(--danger);
+    }
+
+    /* Sacola Flutuante */
+    .floating-cart {
+      position: fixed;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+      max-width: 1088px;
+      margin: 0 auto;
+    }
+
+    .cart-bar {
+      background: var(--ink-brown);
+      color: #FFFDF7;
+      border-radius: 16px;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 14px 32px rgba(74, 44, 22, 0.28);
+      cursor: pointer;
+    }
+
+    .cart-pill {
+      background: var(--yellow-soft);
+      color: var(--ink-brown);
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* Modais */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(42, 23, 10, 0.58);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 60;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-cream);
+      border: 2px solid var(--border);
+      border-radius: 22px;
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .close-btn {
+      background: #F4E6BA;
+      color: var(--ink-brown);
+      border: none;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink-brown);
+    }
+
+    /* Área Admin (/admin) */
+    #admin-view {
+      display: none;
+      padding: 24px 20px;
+    }
+
+    #admin-view.active {
+      display: block;
+    }
+
+    #client-view.hidden {
+      display: none;
+    }
+
+    .admin-card {
+      background: #FFFFFF;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .admin-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+
+    .order-item {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      background: #FFFDF7;
+      margin-bottom: 12px;
+    }
+
+    /* Footer */
+    footer {
+      margin-top: 36px;
+      padding: 24px 20px;
+      background: #F7EBBF;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.9rem;
+    }
+
+    .toast {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      background: var(--ink-brown);
+      color: var(--yellow-soft);
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      z-index: 90;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+
+    .toast.show {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- VISÃO DO CLIENTE -->
+  <div id="client-view">
+    <header class="topbar">
+      <div class="container topbar-row">
+        <div class="brand-box">
+          <div class="logo-circle">
+            <img
+              src="./assets/logo-calamelo.png"
+              alt="Logo da Calamelo Confeitaria"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <div class="logo-fallback" style="display:none;">
+              <span class="script-mini">Calamelo</span>
+              <span class="sub-mini">CONFEITARIA</span>
+            </div>
+          </div>
+          <div>
+            <div class="brand-title">
+              <span class="brand-script">Calamelo Confeitaria</span>
+              <span id="store-status-badge" class="badge-status">Verificando...</span>
+            </div>
+            <p class="brand-meta" id="store-tagline">Fazendo bolos e doces com amor!</p>
+            <p class="brand-meta" id="store-hours-info">Seg. a Sáb. das 09h00 às 17h00 • @calamelo.confeitaria</p>
+          </div>
+        </div>
+
+        <div class="header-actions">
+          <a id="header-whatsapp-btn" class="btn btn-turq" target="_blank" rel="noopener noreferrer">
+            Falar com a Camila
+          </a>
+          <button id="open-box-builder-btn" class="btn btn-primary" type="button">
+            Monte sua Caixa
+          </button>
+          <button id="open-tracker-btn" class="btn btn-outline" type="button">
+            Meu Pedido
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="container promo-banner">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-weight:700; font-size:0.9rem;">
+        <span id="benefit-text">Calculando benefício da sacola...</span>
+        <span id="benefit-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="benefit-bar" class="progress-fill"></div>
+      </div>
+    </div>
+
+    <section class="container controls-section">
+      <input
+        id="search-input"
+        class="search-box"
+        type="search"
+        placeholder="Buscar bolo, doce, sobremesa, uva, chocolate ou encomenda..."
+      />
+      <div id="category-tabs" class="category-tabs"></div>
+    </section>
+
+    <main class="container">
+      <div class="section-title">
+        <span id="catalog-heading">Cardápio da Calamelo</span>
+        <span id="results-count" style="font-size:0.85rem; color:var(--muted-brown);"></span>
+      </div>
+      <div id="products-grid" class="products-grid"></div>
+    </main>
+
+    <footer>
+      <div class="container">
+        <p><strong class="brand-script" style="font-size:1.15rem;">Calamelo Confeitaria</strong> — Feito com carinho pela Camila</p>
+        <p style="margin-top:6px;">
+          Atendimento: <strong id="footer-hours">Segunda a sábado das 09h00 às 17h00</strong> •
+          WhatsApp: <strong id="footer-phone">(11) 98786-3444</strong>
+        </p>
+        <div style="margin-top:12px; display:flex; justify-content:center; gap:12px; flex-wrap:wrap;">
+          <a id="footer-whatsapp-link" class="btn btn-turq" target="_blank" rel="noopener noreferrer">WhatsApp da Camila</a>
+          <a id="footer-instagram-link" class="btn btn-outline" target="_blank" rel="noopener noreferrer">@calamelo.confeitaria</a>
+        </div>
+      </div>
+    </footer>
+
+    <div class="floating-cart">
+      <div id="cart-bar" class="cart-bar" role="button" tabindex="0">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <span id="cart-count-pill" class="cart-pill">0 itens</span>
+          <strong>Ver sacola e finalizar</strong>
+        </div>
+        <strong id="cart-total-label">R$ 0,00</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- VISÃO ADMINISTRATIVA (/admin) -->
+  <section id="admin-view" class="container">
+    <div class="admin-card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+      <div>
+        <h1 class="brand-script" style="font-size:1.8rem;">Painel da Camila — Calamelo</h1>
+        <p id="admin-auth-status" style="font-size:0.9rem; color:var(--muted-brown);">Área protegida da proprietária.</p>
+      </div>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button id="back-to-store-btn" class="btn btn-outline" type="button">Ir para Loja</button>
+        <button id="admin-logout-btn" class="btn btn-danger" type="button" style="display:none;">Sair</button>
+      </div>
+    </div>
+
+    <div id="admin-login-box" class="admin-card" style="max-width:460px; margin:0 auto 20px;">
+      <h2 style="margin-bottom:10px;">Login da Proprietária</h2>
+      <p style="font-size:0.88rem; color:var(--muted-brown); margin-bottom:14px;">
+        Apenas a conta autorizada da dona pode gerenciar a loja e alterar a senha.
+      </p>
+      <form id="owner-login-form">
+        <div class="field">
+          <label for="login-email">E-mail da dona</label>
+          <input id="login-email" type="email" required placeholder="camila@calamelo.com" />
+        </div>
+        <div class="field">
+          <label for="login-password">Senha</label>
+          <input id="login-password" type="password" required placeholder="Digite sua senha" />
+        </div>
+        <button class="btn btn-primary" type="submit" style="width:100%;">Entrar como Dona</button>
+      </form>
+    </div>
+
+    <div id="admin-dashboard" style="display:none;">
+      <div class="admin-grid-2">
+        <div class="admin-card">
+          <h3 style="margin-bottom:10px;">Status e Atendimento da Loja</h3>
+          <div class="field">
+            <label for="admin-store-open">Situação da loja</label>
+            <select id="admin-store-open">
+              <option value="true">Aberta para pedidos</option>
+              <option value="false">Fechada no momento</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="admin-hours-text">Horário exibido</label>
+            <input id="admin-hours-text" type="text" />
+          </div>
+          <div class="field">
+            <label for="admin-delivery-fee">Taxa de entrega padrão (R$)</label>
+            <input id="admin-delivery-fee" type="number" step="0.50" min="0" />
+          </div>
+          <button id="save-store-settings-btn" class="btn btn-primary" type="button">Salvar Configurações</button>
+        </div>
+
+        <div class="admin-card">
+          <h3 style="margin-bottom:10px;">Segurança da Conta da Dona</h3>
+          <p id="owner-identity-label" style="font-size:0.88rem; margin-bottom:10px;"></p>
+          <p id="last-password-change-label" style="font-size:0.82rem; color:var(--muted-brown); margin-bottom:12px;"></p>
+          <form id="change-password-form">
+            <div class="field">
+              <label for="current-password-input">Senha atual (obrigatória para confirmar identidade)</label>
+              <input id="current-password-input" type="password" required />
+            </div>
+            <div class="field">
+              <label for="new-password-input">Nova senha (mínimo 6 caracteres)</label>
+              <input id="new-password-input" type="password" minlength="6" required />
+            </div>
+            <button class="btn btn-turq" type="submit">Alterar Senha do Dono</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h3 style="margin-bottom:12px;">Cadastrar Novo Doce ou Bolo</h3>
+        <form id="new-product-form" class="admin-grid-2">
+          <div class="field">
+            <label for="prod-name">Nome do doce/bolo</label>
+            <input id="prod-name" type="text" required placeholder="Ex.: Bolo Jardim da Camila" />
+          </div>
+          <div class="field">
+            <label for="prod-category">Categoria</label>
+            <select id="prod-category">
+              <option value="Bolos">Bolos</option>
+              <option value="Doces">Doces</option>
+              <option value="Sobremesas">Sobremesas</option>
+              <option value="Datas Especiais">Datas Especiais</option>
+              <option value="Para Presentear">Para Presentear</option>
+              <option value="Orçamentos">Orçamentos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="prod-price">Preço (R$)</label>
+            <input id="prod-price" type="number" step="0.50" min="0" required />
+          </div>
+          <div class="field">
+            <label for="prod-image">URL ou caminho da foto</label>
+            <input id="prod-image" type="text" placeholder="./assets/doce.jpg" />
+          </div>
+          <div class="field" style="grid-column: 1 / -1;">
+            <label for="prod-desc">Descrição</label>
+            <input id="prod-desc" type="text" required placeholder="Descrição caseira e recheios..." />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <button class="btn btn-primary" type="submit">Adicionar ao Cardápio</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="admin-grid-2">
+        <div class="admin-card">
+          <h3 style="margin-bottom:12px;">Pedidos Recebidos</h3>
+          <div id="admin-orders-list"></div>
+        </div>
+        <div class="admin-card">
+          <h3 style="margin-bottom:12px;">Itens do Cardápio</h3>
+          <div id="admin-products-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MODAL PRODUTO -->
+  <div id="product-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="pm-title"></h3>
+        <button class="close-btn" data-close="product-modal" type="button">✕</button>
+      </div>
+      <img id="pm-img" src="" alt="" style="width:100%; height:190px; object-fit:cover; border-radius:14px; margin-bottom:12px;" />
+      <p id="pm-desc" style="font-size:0.92rem; color:var(--muted-brown); margin-bottom:12px;"></p>
+      <div class="field">
+        <label for="pm-option">Escolha / Cobertura</label>
+        <select id="pm-option">
+          <option value="Padrão da Camila">Padrão da Camila</option>
+          <option value="Extra Chocolate / Cobertura (+R$ 5,00)">Extra Chocolate / Cobertura (+R$ 5,00)</option>
+          <option value="Embalagem Especial de Presente (+R$ 4,00)">Embalagem Especial de Presente (+R$ 4,00)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pm-gift">Dedicatória de presente (opcional)</label>
+        <input id="pm-gift" type="text" placeholder="Ex.: Feliz aniversário! Com amor..." />
+      </div>
+      <div class="field">
+        <label for="pm-notes">Observações para a Camila</label>
+        <textarea id="pm-notes" rows="2" placeholder="Ex.: sem amendoim, entregar no período da tarde..."></textarea>
+      </div>
+      <button id="pm-add-btn" class="btn btn-primary" type="button" style="width:100%;">Adicionar à Sacola</button>
+    </div>
+  </div>
+
+  <!-- MODAL MONTE SUA CAIXA -->
+  <div id="box-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Monte sua Caixa Calamelo</h3>
+        <button class="close-btn" data-close="box-modal" type="button">✕</button>
+      </div>
+      <div class="field">
+        <label for="box-size">Tamanho da caixa</label>
+        <select id="box-size">
+          <option value="4" data-price="28.00">Caixa com 4 unidades — R$ 28,00</option>
+          <option value="6" data-price="40.00">Caixa com 6 unidades — R$ 40,00</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Escolha os doces da caixa</label>
+        <div id="box-flavors-list" style="display:grid; gap:8px;"></div>
+      </div>
+      <button id="add-custom-box-btn" class="btn btn-primary" type="button" style="width:100%;">Adicionar Caixa à Sacola</button>
+    </div>
+  </div>
+
+  <!-- MODAL SACOLA E CHECKOUT -->
+  <div id="cart-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Sua Sacola — Calamelo</h3>
+        <button class="close-btn" data-close="cart-modal" type="button">✕</button>
+      </div>
+      <div id="cart-items-list" style="margin-bottom:14px;"></div>
+      <div class="field">
+        <label for="customer-name">Seu nome</label>
+        <input id="customer-name" type="text" required placeholder="Como a Camila pode te chamar?" />
+      </div>
+      <div class="field">
+        <label for="delivery-mode">Recebimento</label>
+        <select id="delivery-mode">
+          <option value="delivery">Entrega local</option>
+          <option value="pickup">Retirada com a Camila</option>
+        </select>
+      </div>
+      <div class="field" id="address-field">
+        <label for="customer-address">Endereço de entrega</label>
+        <input id="customer-address" type="text" placeholder="Rua, número, bairro..." />
+      </div>
+      <div class="field">
+        <label for="payment-method">Forma de pagamento</label>
+        <select id="payment-method">
+          <option value="Pix">Pix</option>
+          <option value="Cartão na entrega">Cartão na entrega</option>
+          <option value="Dinheiro">Dinheiro</option>
+        </select>
+      </div>
+      <div id="cart-summary-box" style="background:#FFF4CC; padding:12px; border-radius:12px; margin-bottom:14px; font-weight:700;"></div>
+      <div style="display:grid; gap:10px;">
+        <button id="submit-order-btn" class="btn btn-primary" type="button">Confirmar Pedido no Sistema</button>
+        <button id="send-whatsapp-order-btn" class="btn btn-turq" type="button">Enviar Pedido para a Camila no WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL ACOMPANHAMENTO DO PEDIDO -->
+  <div id="tracker-modal" class="modal-backdrop">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Acompanhar Pedido</h3>
+        <button class="close-btn" data-close="tracker-modal" type="button">✕</button>
+      </div>
+      <div id="tracker-content"></div>
+    </div>
+  </div>
+
+  <!-- SDK MODULAR DO FIREBASE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      onAuthStateChanged,
+      signInWithEmailAndPassword,
+      signOut,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      updatePassword
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const STORE_CONFIG = {
+      brandName: "Calamelo Confeitaria",
+      ownerName: "Camila",
+      tagline: "Fazendo bolos e doces com amor!",
+      hoursText: "Segunda a sábado das 09h00 às 17h00",
+      instagramHandle: "@calamelo.confeitaria",
+      instagramUrl: "https://www.instagram.com/calamelo.confeitaria/",
+      whatsappDisplay: "(11) 98786-3444",
+      whatsappDigits: "5511987863444",
+      benefitThreshold: 65.00,
+      benefitLabel: "Brinde especial da Calamelo (docinho extra) em pedidos a partir de R$ 65,00"
+    };
+
+    const FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: "",
+      ownerUid: ""
+    };
+
+    const HAS_FIREBASE = Boolean(FIREBASE_CONFIG.apiKey && FIREBASE_CONFIG.projectId);
+    let auth = null;
+    let db = null;
+
+    if (HAS_FIREBASE) {
+      const app = initializeApp(FIREBASE_CONFIG);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    const DEFAULT_PRODUCTS = [
+      {
+        id: "p-1",
+        name: "Calamelo de Colher: Nuvem de Morango",
+        category: "Sobremesas",
+        price: 24.00,
+        image: "./assets/nuvem-morango.jpg",
+        description: "Sobremesa cremosa em camadas com creme suave, calda vermelha caseira e toque amanteigado.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-2",
+        name: "Duo Calamelo Crocante",
+        category: "Sobremesas",
+        price: 29.00,
+        image: "./assets/duo-crocante.jpg",
+        description: "Combinação de chocolate ao leite e creme claro com raspas e cilindros recheados crocantes.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-3",
+        name: "Coelhinho Calamelo",
+        category: "Datas Especiais",
+        price: 38.00,
+        image: "./assets/coelhinho-calamelo.jpg",
+        description: "Edição especial temática de Páscoa com chocolate decorado e acompanhamento doce.",
+        available: true,
+        seasonal: true
+      },
+      {
+        id: "p-4",
+        name: "Biscoitinho Calamelo",
+        category: "Doces",
+        price: 12.00,
+        image: "./assets/biscoitinho-calamelo.jpg",
+        description: "Cobertura cremosa confeitada com mini biscoito crocante e gotinhas de chocolate.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-5",
+        name: "Calamelo Crocante de Chocolate",
+        category: "Doces",
+        price: 15.00,
+        image: "./assets/crocante-chocolate.jpg",
+        description: "Textura intensa e crocante de chocolate artesanal feito na cozinha da Camila.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-6",
+        name: 'Bolo "Do Jeito Que Você Pediu"',
+        category: "Orçamentos",
+        price: 85.00,
+        image: "./assets/bolo-divertido.jpg",
+        description: "Bolo personalizado com escrita e desenho divertido do seu jeito. Combine detalhes com a Camila.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-7",
+        name: "Bolo Jardim da Camila",
+        category: "Bolos",
+        price: 95.00,
+        image: "./assets/bolo-jardim.jpg",
+        description: "Bolo confeitado em tom suave com delicadas flores azuis em bico de confeiteiro.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-8",
+        name: "Travessa Uva dos Sonhos",
+        category: "Sobremesas",
+        price: 46.00,
+        image: "./assets/travessa-uva.jpg",
+        description: "Creme geladinho caseiro coberto com uvas verdes frescas sem sementes.",
+        available: true,
+        seasonal: false
+      },
+      {
+        id: "p-9",
+        name: "Chocotone Calamelo de Natal",
+        category: "Datas Especiais",
+        price: 54.00,
+        image: "./assets/chocotone-natal.jpg",
+        description: "Chocotone coberto com chocolate cremoso e raspas, ideal para presentear no Natal.",
+        available: true,
+        seasonal: true
+      },
+      {
+        id: "p-10",
+        name: "Pinheirinhos da Camila",
+        category: "Para Presentear",
+        price: 34.00,
+        image: "./assets/pinheirinhos.jpg",
+        description: "Cupcakes de massa escura decorados como árvores de Natal para celebrar e presentear.",
+        available: true,
+        seasonal: true
+      },
+      {
+        id: "p-11",
+        name: "Pinheirinho Crocante Calamelo",
+        category: "Para Presentear",
+        price: 26.00,
+        image: "./assets/pinheirinho-crocante.jpg",
+        description: "Opção temática festiva com confeitos coloridos e acabamento artesanal.",
+        available: true,
+        seasonal: true
+      },
+      {
+        id: "p-12",
+        name: "Palhinha Calamelo",
+        category: "Doces",
+        price: 10.00,
+        image: "./assets/palhinha-calamelo.jpg",
+        description: "Palha italiana caseira macia por dentro, com sabor marcante e embalagem caprichada.",
+        available: true,
+        seasonal: false
+      }
+    ];
+
+    const CATEGORIES = [
+      "Todos",
+      "Bolos",
+      "Doces",
+      "Sobremesas",
+      "Datas Especiais",
+      "Para Presentear",
+      "Orçamentos"
+    ];
+
+    let state = {
+      storeOpen: true,
+      hoursText: STORE_CONFIG.hoursText,
+      deliveryFee: 8.00,
+      lastPasswordChange: null,
+      products: [...DEFAULT_PRODUCTS],
+      orders: [],
+      cart: [],
+      selectedCategory: "Todos",
+      searchQuery: "",
+      currentUser: null,
+      lastOrderId: localStorage.getItem("calamelo_last_order_id") || null
+    };
+
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+    }
+
+    function formatBRL(value) {
+      return Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+    }
+
+    function buildWhatsAppUrl(message) {
+      return `https://api.whatsapp.com/send?phone=${STORE_CONFIG.whatsappDigits}&text=${encodeURIComponent(message)}`;
+    }
+
+    function isOwnerUser(user) {
+      if (!user) return false;
+      if (FIREBASE_CONFIG.ownerUid) {
+        return user.uid === FIREBASE_CONFIG.ownerUid;
+      }
+      return true;
+    }
+
+    function syncStaticContacts() {
+      const defaultMsg = `Olá Camila! Vim pelo site da ${STORE_CONFIG.brandName} (${STORE_CONFIG.instagramHandle}) e gostaria de falar com você.`;
+      const waUrl = buildWhatsAppUrl(defaultMsg);
+      document.getElementById("header-whatsapp-btn").href = waUrl;
+      document.getElementById("footer-whatsapp-link").href = waUrl;
+      document.getElementById("footer-instagram-link").href = STORE_CONFIG.instagramUrl;
+      document.getElementById("footer-instagram-link").textContent = STORE_CONFIG.instagramHandle;
+      document.getElementById("footer-phone").textContent = STORE_CONFIG.whatsappDisplay;
+      document.getElementById("footer-hours").textContent = state.hoursText;
+      document.getElementById("store-tagline").textContent = STORE_CONFIG.tagline;
+      document.getElementById("store-hours-info").textContent = `${state.hoursText} • ${STORE_CONFIG.instagramHandle} • WhatsApp ${STORE_CONFIG.whatsappDisplay}`;
+
+      const badge = document.getElementById("store-status-badge");
+      badge.textContent = state.storeOpen ? "Aberto agora" : "Fechado no momento";
+      badge.classList.toggle("closed", !state.storeOpen);
+    }
+
+    function renderCategories() {
+      const wrap = document.getElementById("category-tabs");
+      wrap.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-pill ${state.selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          state.selectedCategory = cat;
+          renderCategories();
+          renderProducts();
+        });
+        wrap.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("products-grid");
+      const q = state.searchQuery.trim().toLowerCase();
+
+      const filtered = state.products.filter((p) => {
+        const matchCat = state.selectedCategory === "Todos" || p.category === state.selectedCategory;
+        const matchSearch =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+
+      document.getElementById("catalog-heading").textContent =
+        state.selectedCategory === "Todos" ? "Cardápio da Calamelo" : state.selectedCategory;
+      document.getElementById("results-count").textContent = `${filtered.length} opção(ões)`;
+
+      grid.innerHTML = "";
+      if (!filtered.length) {
+        grid.innerHTML = `<p style="padding:12px; color:var(--muted-brown);">Nenhum doce encontrado com esse filtro.</p>`;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("article");
+        card.className = "product-card";
+        card.innerHTML = `
+          <img
+            class="product-thumb"
+            src="${item.image}"
+            alt="${item.name}"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22220%22><rect width=%22400%22 height=%22220%22 fill=%22%23F3D55B%22/><text x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 fill=%22%234A2C16%22 font-family=%22sans-serif%22 font-size=%2218%22 font-weight=%22bold%22>Calamelo Confeitaria</text></svg>';"
+          />
+          <div class="product-body">
+            <div class="product-top">
+              <h3 class="product-name">${item.name}</h3>
+              <span class="product-price">${formatBRL(item.price)}</span>
+            </div>
+            <p class="product-desc">${item.description}</p>
+            <div class="tag-row">
+              <span class="tag">${item.category}</span>
+              ${item.seasonal ? `<span class="tag turq">Especial</span>` : ""}
+              ${!item.available ? `<span class="tag paused">Esgotado / Pausado</span>` : ""}
+            </div>
+            <div style="display:flex; gap:8px; margin-top:8px;">
+              <button
+                class="btn btn-primary"
+                type="button"
+                style="flex:1;"
+                ${!item.available ? "disabled" : ""}
+                data-open-product="${item.id}"
+              >
+                ${item.available ? "Escolher / Pedir" : "Indisponível"}
+              </button>
+              <a
+                class="btn btn-outline"
+                target="_blank"
+                rel="noopener noreferrer"
+                href="${buildWhatsAppUrl(`Olá Camila! Gostaria de saber mais ou fazer orçamento de: ${item.name}`)}"
+              >
+                WhatsApp
+              </a>
+            </div>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll("[data-open-product]").forEach((btn) => {
+        btn.addEventListener("click", () => openProductModal(btn.dataset.openProduct));
+      });
+    }
+
+    function openProductModal(productId) {
+      const prod = state.products.find((p) => p.id === productId);
+      if (!prod) return;
+
+      document.getElementById("pm-title").textContent = prod.name;
+      document.getElementById("pm-img").src = prod.image;
+      document.getElementById("pm-desc").textContent = prod.description;
+      document.getElementById("pm-option").selectedIndex = 0;
+      document.getElementById("pm-gift").value = "";
+      document.getElementById("pm-notes").value = "";
+
+      const addBtn = document.getElementById("pm-add-btn");
+      addBtn.onclick = () => {
+        const optVal = document.getElementById("pm-option").value;
+        let extra = 0;
+        if (optVal.includes("+R$ 5,00")) extra = 5;
+        if (optVal.includes("+R$ 4,00")) extra = 4;
+
+        const giftText = document.getElementById("pm-gift").value.trim();
+        const notesText = document.getElementById("pm-notes").value.trim();
+
+        state.cart.push({
+          id: `${prod.id}-${Date.now()}`,
+          name: `${prod.name} (${optVal})`,
+          unitPrice: prod.price + extra,
+          qty: 1,
+          gift: giftText,
+          notes: notesText
+        });
+
+        updateCartUI();
+        closeModal("product-modal");
+        showToast("Adicionado à sacola da Calamelo!");
+      };
+
+      openModal("product-modal");
+    }
+
+    function openBoxBuilderModal() {
+      const sizeSelect = document.getElementById("box-size");
+      const listEl = document.getElementById("box-flavors-list");
+      const doces = state.products.filter((p) => p.available);
+
+      listEl.innerHTML = "";
+      doces.slice(0, 8).forEach((d) => {
+        const row = document.createElement("label");
+        row.style.cssText = "display:flex; justify-content:space-between; align-items:center; background:#fff; padding:8px 12px; border-radius:10px; border:1px solid var(--border);";
+        row.innerHTML = `
+          <span>${d.name}</span>
+          <input type="checkbox" class="box-flavor-check" value="${d.name}" />
+        `;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("add-custom-box-btn").onclick = () => {
+        const maxUnits = Number(sizeSelect.value);
+        const price = Number(sizeSelect.options[sizeSelect.selectedIndex].dataset.price);
+        const chosen = Array.from(document.querySelectorAll(".box-flavor-check:checked")).map((c) => c.value);
+
+        if (!chosen.length) {
+          showToast("Selecione pelo menos 1 doce para a caixa.");
+          return;
+        }
+        if (chosen.length > maxUnits) {
+          showToast(`Essa caixa comporta até ${maxUnits} escolhas.`);
+          return;
+        }
+
+        state.cart.push({
+          id: `box-${Date.now()}`,
+          name: `Caixa Personalizada (${maxUnits} un.) — ${chosen.join(", ")}`,
+          unitPrice: price,
+          qty: 1,
+          gift: "",
+          notes: ""
+        });
+        updateCartUI();
+        closeModal("box-modal");
+        showToast("Caixa personalizada adicionada!");
+      };
+
+      openModal("box-modal");
+    }
+
+    function getCartSubtotal() {
+      return state.cart.reduce((acc, item) => acc + item.unitPrice * item.qty, 0);
+    }
+
+    function updateCartUI() {
+      const totalQty = state.cart.reduce((acc, item) => acc + item.qty, 0);
+      const subtotal = getCartSubtotal();
+
+      document.getElementById("cart-count-pill").textContent = `${totalQty} ${totalQty === 1 ? "item" : "itens"}`;
+      document.getElementById("cart-total-label").textContent = formatBRL(subtotal);
+
+      const pct = Math.min(100, Math.round((subtotal / STORE_CONFIG.benefitThreshold) * 100));
+      document.getElementById("benefit-bar").style.width = `${pct}%`;
+      document.getElementById("benefit-percent").textContent = `${pct}%`;
+
+      const benefitEl = document.getElementById("benefit-text");
+      if (subtotal >= STORE_CONFIG.benefitThreshold) {
+        benefitEl.textContent = "Parabéns! Você desbloqueou o brinde especial da Calamelo!";
+      } else {
+        const missing = STORE_CONFIG.benefitThreshold - subtotal;
+        benefitEl.textContent = `Faltam ${formatBRL(missing)} para o brinde especial da Calamelo (a partir de ${formatBRL(STORE_CONFIG.benefitThreshold)}).`;
+      }
+
+      renderCartModalDetails();
+    }
+
+    function renderCartModalDetails() {
+      const wrap = document.getElementById("cart-items-list");
+      const mode = document.getElementById("delivery-mode").value;
+      const subtotal = getCartSubtotal();
+      const fee = mode === "delivery" && subtotal > 0 ? Number(state.deliveryFee) : 0;
+      const grandTotal = subtotal + fee;
+
+      document.getElementById("address-field").style.display = mode === "delivery" ? "block" : "none";
+
+      if (!state.cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted-brown);">Sua sacola está vazia no momento.</p>`;
+      } else {
+        wrap.innerHTML = state.cart
+          .map(
+            (item, idx) => `
+          <div style="background:#fff; border:1px solid var(--border); border-radius:12px; padding:10px 12px; margin-bottom:8px; display:flex; justify-content:space-between; gap:10px;">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="font-size:0.86rem; color:var(--caramel);">${formatBRL(item.unitPrice)}</div>
+              ${item.gift ? `<div style="font-size:0.8rem; color:var(--turq-dark);">Presente: "${item.gift}"</div>` : ""}
+              ${item.notes ? `<div style="font-size:0.8rem; color:var(--muted-brown);">Obs.: ${item.notes}</div>` : ""}
+            </div>
+            <button class="btn btn-outline" type="button" style="padding:4px 10px;" data-remove-cart="${idx}">Remover</button>
+          </div>
+        `
+          )
+          .join("");
+
+        wrap.querySelectorAll("[data-remove-cart]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.cart.splice(Number(btn.dataset.removeCart), 1);
+            updateCartUI();
+          });
+        });
+      }
+
+      document.getElementById("cart-summary-box").innerHTML = `
+        <div>Subtotal: ${formatBRL(subtotal)}</div>
+        <div>Entrega: ${formatBRL(fee)}</div>
+        <div style="font-size:1.05rem; margin-top:4px;">Total: ${formatBRL(grandTotal)}</div>
+      `;
+    }
+
+    function buildOrderSummaryText() {
+      const name = document.getElementById("customer-name").value.trim() || "Cliente";
+      const mode = document.getElementById("delivery-mode").value;
+      const addr = document.getElementById("customer-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const subtotal = getCartSubtotal();
+      const fee = mode === "delivery" && subtotal > 0 ? Number(state.deliveryFee) : 0;
+      const total = subtotal + fee;
+
+      const lines = state.cart.map((i) => `- ${i.name} (${formatBRL(i.unitPrice)})${i.gift ? ` [Presente: ${i.gift}]` : ""}${i.notes ? ` [Obs: ${i.notes}]` : ""}`);
+      return [
+        `Olá Camila! Pedido pela *${STORE_CONFIG.brandName}* (${STORE_CONFIG.instagramHandle}):`,
+        `Cliente: ${name}`,
+        `Itens:\n${lines.join("\n")}`,
+        `Modalidade: ${mode === "delivery" ? `Entrega (${addr || "a combinar"})` : "Retirada com a Camila"}`,
+        `Pagamento: ${payment}`,
+        `Total: ${formatBRL(total)}`
+      ].join("\n");
+    }
+
+    async function saveOrderToSystem() {
+      if (!state.cart.length) {
+        showToast("Adicione pelo menos um item antes de confirmar.");
+        return;
+      }
+      const name = document.getElementById("customer-name").value.trim();
+      if (!name) {
+        showToast("Informe seu nome para registrar o pedido.");
+        return;
+      }
+
+      const mode = document.getElementById("delivery-mode").value;
+      const addr = document.getElementById("customer-address").value.trim();
+      const payment = document.getElementById("payment-method").value;
+      const subtotal = getCartSubtotal();
+      const fee = mode === "delivery" ? Number(state.deliveryFee) : 0;
+
+      const order = {
+        id: `CAL-${Math.floor(100000 + Math.random() * 900000)}`,
+        customerName: name,
+        mode,
+        address: addr,
+        payment,
+        items: [...state.cart],
+        total: subtotal + fee,
+        status: "Recebido",
+        createdAt: new Date().toISOString()
+      };
+
+      state.orders.unshift(order);
+      state.lastOrderId = order.id;
+      localStorage.setItem("calamelo_last_order_id", order.id);
+
+      if (HAS_FIREBASE && db) {
+        try {
+          await setDoc(doc(db, "orders", order.id), { ...order, createdAtServer: serverTimestamp() });
+        } catch (err) {
+          console.error(err);
+        }
+      }
+
+      state.cart = [];
+      updateCartUI();
+      renderAdminOrders();
+      closeModal("cart-modal");
+      showToast(`Pedido ${order.id} registrado!`);
+      openTrackerModal();
+    }
+
+    function openTrackerModal() {
+      const wrap = document.getElementById("tracker-content");
+      const order = state.orders.find((o) => o.id === state.lastOrderId) || state.orders[0];
+      if (!order) {
+        wrap.innerHTML = `<p style="color:var(--muted-brown);">Nenhum pedido recente encontrado neste navegador.</p>`;
+      } else {
+        wrap.innerHTML = `
+          <div style="background:#fff; border:1px solid var(--border); border-radius:14px; padding:14px;">
+            <p><strong>Código do pedido:</strong> ${order.id}</p>
+            <p><strong>Cliente:</strong> ${order.customerName}</p>
+            <p><strong>Status atual:</strong> <span class="tag turq">${order.status}</span></p>
+            <p><strong>Total:</strong> ${formatBRL(order.total)}</p>
+          </div>
+        `;
+      }
+      openModal("tracker-modal");
+    }
+
+    function applyRouteView() {
+      const isAdminRoute = window.location.pathname.endsWith("/admin") || window.location.hash === "#/admin";
+      document.getElementById("admin-view").classList.toggle("active", isAdminRoute);
+      document.getElementById("client-view").classList.toggle("hidden", isAdminRoute);
+    }
+
+    function renderAdminDashboard() {
+      const loginBox = document.getElementById("admin-login-box");
+      const dash = document.getElementById("admin-dashboard");
+      const logoutBtn = document.getElementById("admin-logout-btn");
+      const statusLabel = document.getElementById("admin-auth-status");
+
+      if (state.currentUser && isOwnerUser(state.currentUser)) {
+        loginBox.style.display = "none";
+        dash.style.display = "block";
+        logoutBtn.style.display = "inline-flex";
+        statusLabel.textContent = `Autenticado como proprietário: ${state.currentUser.email || state.currentUser.uid}`;
+        document.getElementById("owner-identity-label").textContent = `Dono reconhecido: ${state.currentUser.email || state.currentUser.uid}`;
+        document.getElementById("last-password-change-label").textContent = state.lastPasswordChange
+          ? `Última alteração de senha registrada: ${new Date(state.lastPasswordChange).toLocaleString("pt-BR")}`
+          : "Nenhuma alteração de senha registrada nesta sessão.";
+
+        document.getElementById("admin-store-open").value = String(state.storeOpen);
+        document.getElementById("admin-hours-text").value = state.hoursText;
+        document.getElementById("admin-delivery-fee").value = state.deliveryFee;
+
+        renderAdminOrders();
+        renderAdminProducts();
+      } else {
+        loginBox.style.display = "block";
+        dash.style.display = "none";
+        logoutBtn.style.display = "none";
+        statusLabel.textContent = "Acesso restrito à conta da dona da Calamelo Confeitaria.";
+      }
+    }
+
+    function renderAdminOrders() {
+      const wrap = document.getElementById("admin-orders-list");
+      if (!state.orders.length) {
+        wrap.innerHTML = `<p style="color:var(--muted-brown);">Nenhum pedido recebido até o momento.</p>`;
+        return;
+      }
+      const statuses = ["Recebido", "Em preparo", "Saiu para entrega", "Concluído"];
+      wrap.innerHTML = state.orders
+        .map(
+          (o) => `
+        <div class="order-item">
+          <div style="display:flex; justify-content:space-between; gap:8px;">
+            <strong>#${o.id} — ${o.customerName}</strong>
+            <strong>${formatBRL(o.total)}</strong>
+          </div>
+          <div style="font-size:0.84rem; color:var(--muted-brown); margin:4px 0;">
+            ${o.items.map((i) => i.name).join(" • ")}
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px;">
+            <span class="tag">${o.status}</span>
+            <select data-order-status="${o.id}" style="padding:6px 10px; border-radius:8px; border:1px solid var(--border);">
+              ${statuses.map((st) => `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`).join("")}
+            </select>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+
+      wrap.querySelectorAll("[data-order-status]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
+          const orderId = sel.dataset.orderStatus;
+          const nextStatus = sel.value;
+          const target = state.orders.find((item) => item.id === orderId);
+          if (target) target.status = nextStatus;
+
+          if (HAS_FIREBASE && db && state.currentUser && isOwnerUser(state.currentUser)) {
+            await updateDoc(doc(db, "orders", orderId), { status: nextStatus });
+          }
+          showToast(`Pedido ${orderId} atualizado para "${nextStatus}".`);
+        });
+      });
+    }
+
+    function renderAdminProducts() {
+      const wrap = document.getElementById("admin-products-list");
+      wrap.innerHTML = state.products
+        .map(
+          (p) => `
+        <div class="order-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+          <div>
+            <strong>${p.name}</strong>
+            <div style="font-size:0.84rem; color:var(--muted-brown);">${p.category} • ${formatBRL(p.price)} • ${p.available ? "Ativo" : "Pausado"}</div>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-outline" type="button" data-toggle-prod="${p.id}">
+              ${p.available ? "Pausar" : "Ativar"}
+            </button>
+            <button class="btn btn-danger" type="button" data-del-prod="${p.id}">Excluir</button>
+          </div>
+        </div>
+      `
+        )
+        .join("");
+
+      wrap.querySelectorAll("[data-toggle-prod]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const prod = state.products.find((item) => item.id === btn.dataset.toggleProd);
+          if (!prod) return;
+          prod.available = !prod.available;
+          if (HAS_FIREBASE && db && state.currentUser && isOwnerUser(state.currentUser)) {
+            await updateDoc(doc(db, "products", prod.id), { available: prod.available });
+          }
+          renderProducts();
+          renderAdminProducts();
+        });
+      });
+
+      wrap.querySelectorAll("[data-del-prod]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = btn.dataset.delProd;
+          state.products = state.products.filter((item) => item.id !== id);
+          if (HAS_FIREBASE && db && state.currentUser && isOwnerUser(state.currentUser)) {
+            await deleteDoc(doc(db, "products", id));
+          }
+          renderProducts();
+          renderAdminProducts();
+          showToast("Item removido do cardápio.");
+        });
+      });
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.addEventListener("click", () => closeModal(btn.dataset.close));
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      state.searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("cart-bar").addEventListener("click", () => {
+      renderCartModalDetails();
+      openModal("cart-modal");
+    });
+
+    document.getElementById("delivery-mode").addEventListener("change", renderCartModalDetails);
+    document.getElementById("open-box-builder-btn").addEventListener("click", openBoxBuilderModal);
+    document.getElementById("open-tracker-btn").addEventListener("click", openTrackerModal);
+    document.getElementById("submit-order-btn").addEventListener("click", saveOrderToSystem);
+
+    document.getElementById("send-whatsapp-order-btn").addEventListener("click", () => {
+      if (!state.cart.length) {
+        showToast("Sua sacola está vazia.");
+        return;
+      }
+      window.open(buildWhatsAppUrl(buildOrderSummaryText()), "_blank", "noopener,noreferrer");
+    });
+
+    document.getElementById("back-to-store-btn").addEventListener("click", () => {
+      window.history.pushState({}, "", "/");
+      applyRouteView();
+    });
+
+    document.getElementById("owner-login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("login-email").value.trim();
+      const password = document.getElementById("login-password").value;
+
+      if (!HAS_FIREBASE || !auth) {
+        showToast("Configure o FIREBASE_CONFIG e ative o Firebase Authentication para login real da dona.");
+        return;
+      }
+
+      try {
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        if (!isOwnerUser(cred.user)) {
+          await signOut(auth);
+          showToast("Esta conta não está autorizada como proprietária da Calamelo.");
+          return;
+        }
+        showToast("Bem-vinda, Camila! Sessão autenticada.");
+      } catch (err) {
+        showToast("E-mail ou senha inválidos.");
+      }
+    });
+
+    document.getElementById("admin-logout-btn").addEventListener("click", async () => {
+      if (HAS_FIREBASE && auth) {
+        await signOut(auth);
+      }
+      state.currentUser = null;
+      renderAdminDashboard();
+      showToast("Sessão encerrada.");
+    });
+
+    document.getElementById("change-password-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.currentUser || !isOwnerUser(state.currentUser)) {
+        showToast("Apenas a conta autenticada da dona pode alterar a senha.");
+        return;
+      }
+      if (!HAS_FIREBASE || !auth || !state.currentUser.email) {
+        showToast("Troca de senha disponível com conta de e-mail ativa no Firebase Authentication.");
+        return;
+      }
+
+      const currentPass = document.getElementById("current-password-input").value;
+      const newPass = document.getElementById("new-password-input").value;
+
+      try {
+        const credential = EmailAuthProvider.credential(state.currentUser.email, currentPass);
+        await reauthenticateWithCredential(state.currentUser, credential);
+        await updatePassword(state.currentUser, newPass);
+
+        const nowIso = new Date().toISOString();
+        state.lastPasswordChange = nowIso;
+        if (db) {
+          await setDoc(doc(db, "settings", "store"), { lastPasswordChange: nowIso }, { merge: true });
+        }
+
+        document.getElementById("change-password-form").reset();
+        renderAdminDashboard();
+        showToast("Senha alterada com sucesso! Apenas a nova senha vale agora.");
+      } catch (err) {
+        showToast("Não foi possível alterar a senha. Verifique sua senha atual.");
+      }
+    });
+
+    document.getElementById("save-store-settings-btn").addEventListener("click", async () => {
+      if (!state.currentUser || !isOwnerUser(state.currentUser)) {
+        showToast("Apenas o dono autenticado pode alterar configurações.");
+        return;
+      }
+      state.storeOpen = document.getElementById("admin-store-open").value === "true";
+      state.hoursText = document.getElementById("admin-hours-text").value.trim() || STORE_CONFIG.hoursText;
+      state.deliveryFee = Number(document.getElementById("admin-delivery-fee").value) || 0;
+
+      if (HAS_FIREBASE && db) {
+        await setDoc(
+          doc(db, "settings", "store"),
+          {
+            storeOpen: state.storeOpen,
+            hoursText: state.hoursText,
+            deliveryFee: state.deliveryFee
+          },
+          { merge: true }
+        );
+      }
+
+      syncStaticContacts();
+      showToast("Configurações da loja salvas!");
+    });
+
+    document.getElementById("new-product-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!state.currentUser || !isOwnerUser(state.currentUser)) {
+        showToast("Apenas o dono autenticado pode cadastrar itens.");
+        return;
+      }
+
+      const item = {
+        id: `p-${Date.now()}`,
+        name: document.getElementById("prod-name").value.trim(),
+        category: document.getElementById("prod-category").value,
+        price: Number(document.getElementById("prod-price").value),
+        image: document.getElementById("prod-image").value.trim() || "./assets/logo-calamelo.png",
+        description: document.getElementById("prod-desc").value.trim(),
+        available: true,
+        seasonal: false
+      };
+
+      state.products.unshift(item);
+      if (HAS_FIREBASE && db) {
+        await setDoc(doc(db, "products", item.id), item);
+      }
+
+      e.target.reset();
+      renderProducts();
+      renderAdminProducts();
+      showToast("Novo doce adicionado ao cardápio!");
+    });
+
+    if (HAS_FIREBASE && auth && db) {
+      onAuthStateChanged(auth, (user) => {
+        state.currentUser = user && isOwnerUser(user) ? user : null;
+        renderAdminDashboard();
+      });
+
+      onSnapshot(doc(db, "settings", "store"), (snap) => {
+        if (snap.exists()) {
+          const data = snap.data();
+          if (typeof data.storeOpen === "boolean") state.storeOpen = data.storeOpen;
+          if (data.hoursText) state.hoursText = data.hoursText;
+          if (typeof data.deliveryFee === "number") state.deliveryFee = data.deliveryFee;
+          if (data.lastPasswordChange) state.lastPasswordChange = data.lastPasswordChange;
+          syncStaticContacts();
+          renderAdminDashboard();
+        }
+      });
+
+      onSnapshot(collection(db, "products"), (snap) => {
+        if (!snap.empty) {
+          state.products = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          renderProducts();
+          renderAdminProducts();
+        }
+      });
+
+      onSnapshot(collection(db, "orders"), (snap) => {
+        state.orders = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        renderAdminOrders();
+      });
+    }
+
+    window.addEventListener("popstate", applyRouteView);
+    window.addEventListener("hashchange", applyRouteView);
+
+    applyRouteView();
+    syncStaticContacts();
+    renderCategories();
+    renderProducts();
+    updateCartUI();
+    renderAdminDashboard();
+  </script>
+</body>
+</html>
